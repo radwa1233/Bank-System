@@ -5,7 +5,7 @@ NOVA BANK - simple backend server (standard library only, no pip installs).
 Serves the static HTML/CSS/images AND a small JSON API that reads/writes the
 same #//#-separated text files used by the C++ console app, so both share data.
 
-Run:  python server.py      (then open http://localhost:8000/loginPage.html)
+Run:  python old/server.py      (then open http://localhost:8000/index.html)
 """
 
 import json
@@ -16,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SITE_DIR = os.path.dirname(BASE_DIR)  # the pages are in the main folder
 DATA_DIR = os.path.join(BASE_DIR, "data")
 SEP = "#//#"
 
@@ -313,10 +314,10 @@ class Handler(BaseHTTPRequestHandler):
     def _serve_static(self, path):
         rel = path.lstrip("/")
         if rel == "":
-            rel = "loginPage.html"
+            rel = "index.html"
         # prevent path traversal
-        full = os.path.normpath(os.path.join(BASE_DIR, rel))
-        if not full.startswith(BASE_DIR) or not os.path.isfile(full):
+        full = os.path.normpath(os.path.join(SITE_DIR, rel))
+        if not full.startswith(SITE_DIR) or not os.path.isfile(full):
             self.send_error(404, "Not found")
             return
         ctypes = {
@@ -371,7 +372,7 @@ def main():
     server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
     print("=" * 52)
     print("  NOVA BANK server is running")
-    print(f"  Open:  http://localhost:{port}/loginPage.html")
+    print(f"  Open:  http://localhost:{port}/index.html")
     print("  Press Ctrl+C to stop")
     print("=" * 52)
     try:

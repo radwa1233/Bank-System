@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NOVA BANK - My Account</title>
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="bankSystem.css">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/bankSystem.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
@@ -24,7 +24,7 @@
       <div class="nav-section-label">My Banking</div>
       <a href="my-account.html" class="nav-item active"><i class="fa fa-wallet"></i> My Account</a>
       <a href="#myTransactions" class="nav-item"><i class="fa fa-clock-rotate-left"></i> My Transactions</a>
-      <a href="loginPage.html" class="nav-item" id="logoutLink"><i class="fa fa-right-from-bracket"></i> Logout</a>
+      <a href="index.html" class="nav-item" id="logoutLink"><i class="fa fa-right-from-bracket"></i> Logout</a>
     </nav>
     <div class="sidebar-user">
       <div class="sidebar-user-avatar" id="sbAvatar">··</div>
@@ -91,8 +91,8 @@
 </div>
 
 <script type="module">
-  import { guard, logout } from "./auth.js";
-  import { db, COL, ROLES } from "./firebase-config.js";
+  import { guard, logout } from "./assets/js/auth.js";
+  import { db, COL, ROLES } from "./assets/js/firebase-config.js";
   import {
     collection, query, where, getDocs, orderBy,
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -115,7 +115,7 @@
     document.getElementById('logoutLink').addEventListener('click', async (e) => {
       e.preventDefault();
       await logout();
-      window.location.href = 'loginPage.html';
+      window.location.href = 'index.html';
     });
 
     // load this customer's bank accounts
