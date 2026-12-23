@@ -1,7 +1,5 @@
-// ============================================================
 //  NOVA BANK - shared auth + role helpers
 //  Import this from any page that needs login / guarding.
-// ============================================================
 import { auth, db, ROLES, COL } from "./firebase-config.js";
 import {
   signInWithEmailAndPassword,
@@ -13,13 +11,13 @@ import {
   doc, getDoc, setDoc, serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// ---- read the role profile document for a logged-in uid ----
+// read the role profile document for a logged-in uid
 export async function getProfile(uid) {
   const snap = await getDoc(doc(db, COL.USERS, uid));
   return snap.exists() ? snap.data() : null;
 }
 
-// ---- sign in, then return the profile (with role) ----
+// sign in, then return the profile (with role)
 export async function login(email, password) {
   const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
   const profile = await getProfile(cred.user.uid);
@@ -31,7 +29,7 @@ export async function login(email, password) {
   return { uid: cred.user.uid, ...profile };
 }
 
-// ---- create a customer self-registration account ----
+// create a customer self-registration account
 export async function registerCustomer({ firstName, lastName, email, phone, password }) {
   const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
   const uid = cred.user.uid;
@@ -53,7 +51,7 @@ export function logout() {
   return signOut(auth);
 }
 
-// ---- page guard: ensure a user is logged in and (optionally) has a role ----
+// page guard: ensure a user is logged in and (optionally) has a role
 // usage:  guard(["admin","employee"]).then(profile => { ... })
 export function guard(allowedRoles = null) {
   return new Promise((resolve) => {
@@ -78,7 +76,7 @@ export function guard(allowedRoles = null) {
   });
 }
 
-// ---- where each role lands after login ----
+// where each role lands after login
 export function homeFor(role) {
   if (role === ROLES.ADMIN || role === ROLES.EMPLOYEE) return "dashboard.html";
   return "my-account.html"; // customer self-service

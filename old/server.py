@@ -27,7 +27,7 @@ LOGIN_LOG_FILE = os.path.join(DATA_DIR, "LoginRegister.txt")
 TRANSFER_LOG_FILE = os.path.join(DATA_DIR, "TransferLog.txt")
 
 
-# ---------------------------------------------------------------- file helpers
+# file helpers
 def read_lines(path):
     if not os.path.exists(path):
         return []
@@ -48,7 +48,7 @@ def append_line(path, line):
         f.write(line + "\n")
 
 
-# ---------------------------------------------------------------- model parsers
+# model parsers
 def safe_float(s):
     """Tolerant float parse: handles stray spaces, trailing dots, empty values."""
     try:
@@ -106,7 +106,7 @@ def currency_to_dict(line):
     }
 
 
-# ---------------------------------------------------------------- data access
+# data access
 def load_clients():
     return [c for c in (client_to_dict(l) for l in read_lines(CLIENTS_FILE)) if c]
 
@@ -128,7 +128,7 @@ def now_string():
     return f"{n.day}/{n.month}/{n.year} - {n.hour}:{n.minute}:{n.second}"
 
 
-# ---------------------------------------------------------------- API handlers
+# API handlers
 def api_login(body):
     username = body.get("username", "")
     password = body.get("password", "")
@@ -300,7 +300,7 @@ ROUTES = {
 }
 
 
-# ---------------------------------------------------------------- HTTP server
+# HTTP server
 class Handler(BaseHTTPRequestHandler):
     def _send_json(self, obj, status=200):
         data = json.dumps(obj).encode("utf-8")
