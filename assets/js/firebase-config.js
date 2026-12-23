@@ -1,7 +1,5 @@
-// ============================================================
 //  NOVA BANK - Firebase configuration & shared helpers
 //  Loaded as an ES module from the browser (no build step).
-// ============================================================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth,
@@ -28,7 +26,7 @@ export const db = getFirestore(app);
 // keep the user logged in across tabs / refreshes
 setPersistence(auth, browserLocalPersistence).catch(() => {});
 
-// ---- collection / role constants used across the app ----
+// collection / role constants used across the app
 export const ROLES = { ADMIN: "admin", EMPLOYEE: "employee", CUSTOMER: "customer" };
 export const COL = {
   USERS: "users",        // login accounts (admin / employee / customer) keyed by auth uid
