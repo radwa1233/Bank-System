@@ -1,0 +1,3 @@
+# Python writes these when old/server.py runs
+__pycache__/
+*.pyc
