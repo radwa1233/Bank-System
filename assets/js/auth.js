@@ -59,13 +59,13 @@ export function guard(allowedRoles = null) {
   return new Promise((resolve) => {
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
-        window.location.href = "loginPage.html";
+        window.location.href = "index.html";
         return;
       }
       const profile = await getProfile(user.uid);
       if (!profile) {
         await signOut(auth);
-        window.location.href = "loginPage.html";
+        window.location.href = "index.html";
         return;
       }
       if (allowedRoles && !allowedRoles.includes(profile.role)) {

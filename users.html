@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NOVA BANK - Users</title>
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="bankSystem.css">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/bankSystem.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
@@ -29,7 +29,7 @@
       <a href="currency.html" class="nav-item"><i class="fa fa-money-bill-transfer"></i> Currency Exchange</a>
       <a href="reports.html" class="nav-item"><i class="fa fa-chart-line"></i> Reports</a>
       <a href="settings.html" class="nav-item"><i class="fa fa-gear"></i> Settings</a>
-      <a href="loginPage.html" class="nav-item" id="logoutLink"><i class="fa fa-right-from-bracket"></i> Logout</a>
+      <a href="index.html" class="nav-item" id="logoutLink"><i class="fa fa-right-from-bracket"></i> Logout</a>
     </nav>
     <div class="sidebar-user">
       <div class="sidebar-user-avatar" id="sbAvatar">··</div>
@@ -110,8 +110,8 @@
 </div>
 
 <script type="module">
-  import { guard, logout } from "./auth.js";
-  import { db, COL, ROLES } from "./firebase-config.js";
+  import { guard, logout } from "./assets/js/auth.js";
+  import { db, COL, ROLES } from "./assets/js/firebase-config.js";
   import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const $ = id => document.getElementById(id);
@@ -131,7 +131,7 @@
     $('sbAvatar').textContent = initials(profile.firstName, profile.lastName);
     $('sbRole').textContent = profile.role === ROLES.ADMIN ? 'Admin' : 'Employee';
     $('logoutLink').addEventListener('click', async e => {
-      e.preventDefault(); await logout(); window.location.href = 'loginPage.html';
+      e.preventDefault(); await logout(); window.location.href = 'index.html';
     });
 
     // profile card shows the logged-in user
