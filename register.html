@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NOVA BANK - Create Account</title>
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="bankSystem.css">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/bankSystem.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
@@ -18,7 +18,7 @@
       <div class="login-visual-logo">
         <div class="brand-logo-card">
           <span class="logo-star-glow"></span>
-          <img src="logo.png" alt="NOVA BANK">
+          <img src="assets/img/logo.png" alt="NOVA BANK">
         </div>
       </div>
       <div class="login-stats">
@@ -79,7 +79,7 @@
 
         <p style="text-align:center;margin-top:18px;font-size:13px;">
           Already have an account?
-          <a href="loginPage.html" style="color:var(--gold-dark);font-weight:600;">Login</a>
+          <a href="index.html" style="color:var(--gold-dark);font-weight:600;">Login</a>
         </p>
       </div>
     </div>
@@ -87,7 +87,7 @@
   </div>
 
   <script type="module">
-    import { registerCustomer, homeFor } from "./auth.js";
+    import { registerCustomer, homeFor } from "./assets/js/auth.js";
 
     const btn = document.getElementById('registerBtn');
     const msg = document.getElementById('msg');
